@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.http import Http404
 
 posts = [
     {
@@ -46,17 +47,20 @@ posts = [
 
 def index(request):
     template = 'blog/index.html'
-    context = {'posts': posts}
+    context = {'posts': reversed(posts)}
     return render(request, template, context)
 
 
-def post_detail(request, id):
+def post_detail(request, post_id):
     template = 'blog/detail.html'
-    context = {'post': posts[id]}
+    posts_by_id = {post['id']: post for post in posts}
+    if post_id not in posts_by_id:
+        raise Http404("Поста не существует")
+    context = {'post': posts_by_id[post_id]}
     return render(request, template, context)
 
 
 def category_posts(request, category_slug):
     template = 'blog/category.html'
-    context = {'post': category_slug}
+    context = {'category': category_slug}
     return render(request, template, context)
