@@ -44,6 +44,8 @@ posts = [
     },
 ]
 
+POSTS = {post['id']: post for post in posts}
+
 
 def index(request):
     template = 'blog/index.html'
@@ -53,10 +55,9 @@ def index(request):
 
 def post_detail(request, post_id):
     template = 'blog/detail.html'
-    posts_by_id = {post['id']: post for post in posts}
-    if post_id not in posts_by_id:
+    if post_id not in POSTS:
         raise Http404("Поста не существует")
-    context = {'post': posts_by_id[post_id]}
+    context = {'post': POSTS[post_id]}
     return render(request, template, context)
 
 
